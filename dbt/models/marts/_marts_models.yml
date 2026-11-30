@@ -2,38 +2,71 @@ version: 2
 
 models:
   - name: dim_date
-    description: One row per calendar day, 1990 - 2030, with Australian Financial year (July - June).
+    description: Calendar dimension, one row per day from 1990 to 2030.
     columns:
       - name: date_day
+        description: Calendar date. Join fact_property_sale.contract_date to this column.
         data_tests:
           - unique
           - not_null
+      - name: financial_year
+        description: >
+          Australian financial year, July to June, labelled by the year it ends.
+          FY2027 = 1 July 2026 to 30 June 2027.
+      - name: month_start
+        description: First day of the month. Use for monthly trends.
 
   - name: dim_suburb
-    description: One row per suburb and postcode.
+    description: One row per NSW suburb and postcode.
     columns:
       - name: suburb_key
+        description: Surrogate key. Join to fact_property_sale.suburb_key.
         data_tests:
-          - unique 
-          - not_null 
+          - unique
+          - not_null
+      - name: suburb
+        description: Suburb name in title case, for example Cessnock.
+      - name: postcode
+        description: Four-digit Australian postcode.
 
   - name: fact_property_sale
-    description: One row per property sale (grain = property_id + dealing_number). 
+    description: >
+      One row per NSW property sale from the NSW Valuer General.
+      Grain is property_id + dealing_number.
     columns:
       - name: sale_key
+        description: Unique key of the sale.
         data_tests:
-          - unique 
-          - not_null 
+          - unique
+          - not_null
       - name: suburb_key
+        description: Foreign key to dim_suburb.
         data_tests:
-          - not_null 
+          - not_null
           - relationships:
               arguments:
                 to: ref('dim_suburb')
                 field: suburb_key
       - name: contract_date
+        description: >
+          Date the sale contract was signed. Use this column for when a sale happened.
+          Foreign key to dim_date.date_day.
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_date')
                 field: date_day
+      - name: settlement_date
+        description: Date ownership transferred. Can be months or years after contract_date.
+      - name: property_type
+        description: >
+          house, unit (strata apartment), vacant_land, or other (commercial,
+          industrial, farm). Exclude 'other' when asked about home prices.
+      - name: purchase_price
+        description: Sale price in Australian dollars (AUD). Use median, not average, for typical prices.
+      - name: area_sqm
+        description: Land area in square metres. Often empty for units.
+      - name: price_per_sqm
+        description: purchase_price divided by area_sqm, only for houses and vacant land.
+      - name: days_to_settle
+        description: Days between contract_date and settlement_date.
