@@ -25,7 +25,7 @@ models:
           - unique
           - not_null
       - name: suburb
-        description: Suburb name in title case, for example Cessnock.
+        description: Suburb name in title case, for example Cessnock. 'Unknown' when the source has no address.
       - name: postcode
         description: Four-digit Australian postcode.
 
@@ -60,7 +60,7 @@ models:
         description: Date ownership transferred. Can be months or years after contract_date.
       - name: property_type
         description: >
-          house, unit (strata apartment), vacant_land, or other (commercial,
+          house, unit (strata lot or unit number), vacant_land, or other(commercial,
           industrial, farm). Exclude 'other' when asked about home prices.
       - name: purchase_price
         description: Sale price in Australian dollars (AUD). Use median, not average, for typical prices.
@@ -70,6 +70,11 @@ models:
         description: purchase_price divided by area_sqm, only for houses and vacant land.
       - name: days_to_settle
         description: Days between contract_date and settlement_date.
+      - name: is_multi_lot_sale
+        description: >
+          True when several lots of the same property were sold on the same day for the
+          same price. The price may be the total for all lots, so exclude these rows
+          from price statistics such as median price.
   - name: dim_property
     description: >
       SCD Type 2 property dimension built from the snapshot_property snapshot.
@@ -85,7 +90,7 @@ models:
         data_tests:
           - not_null
       - name: valid_from
-        description: When this version was first observerd by the pipeline.
+        description: When this version was first observed by the pipeline.
       - name: valid_to
         description: When this version was replaced. Null for the current version.
       - name: is_current

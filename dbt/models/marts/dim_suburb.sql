@@ -8,7 +8,7 @@ suburbs as (
         suburb,
         postcode
     from sales
-    where suburb is not null
+    -- where suburb is not null
 )
 
 select

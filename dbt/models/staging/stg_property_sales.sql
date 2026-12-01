@@ -12,9 +12,11 @@ renamed as (
         -- address
         address,
         unit_number,
+        strata_lot_number,
         house_number,
         street_name,
-        initcap(suburb) as suburb,
+        -- initcap(suburb) as suburb,
+        coalesce(initcap(suburb), 'Unknown') as suburb,
         postcode,
 
         -- property
@@ -23,7 +25,7 @@ renamed as (
         primary_purpose,
         case
             when nature_of_property = 'V' then 'vacant_land'
-            when nature_of_property = 'R' and unit_number is not null then 'unit'
+            when nature_of_property = 'R' and (unit_number is not null or strata_lot_number is not null) then 'unit'
             when nature_of_property = 'R' then 'house'
             else 'other'
         end as property_type,
