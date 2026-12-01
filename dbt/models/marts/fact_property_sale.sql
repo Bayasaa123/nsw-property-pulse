@@ -27,5 +27,6 @@ select
     end as price_per_sqm,
     datediff(settlement_date, contract_date) as days_to_settle,
     purchaser_count,
-    vendor_count
+    vendor_count,
+    count(*) over (partition by property_id, contract_date, purchase_price) > 1 as is_multi_lot_sale
 from sales
