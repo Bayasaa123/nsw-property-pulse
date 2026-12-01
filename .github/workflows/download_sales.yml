@@ -30,7 +30,11 @@ jobs:
         run: |
           URL="https://www.valuergeneral.nsw.gov.au/__psi/weekly/${{ steps.date.outputs.file_date }}.zip"
           echo "Downloading $URL"
-          curl --fail --location --retry 3 --user-agent "Mozilla/5.0" --output sales.zip "$URL"
+          curl --fail --location --retry 3 \
+            -H "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)" \
+            -H "Accept: application/zip,application/octet-stream,*/*" \
+            -H "Referer: https://valuation.property.nsw.gov.au/embed/propertySalesInformation" \
+            --output sales.zip "$URL"
           mkdir -p extracted dat
           unzip -o -q sales.zip -d extracted
           find extracted -name '*.zip' -exec unzip -o -q {} -d extracted \;
