@@ -6,7 +6,7 @@ AI assistant that answers questions in plain English.
 
 Built on **Databricks**, **dbt**, **Delta Lake** and **GitHub Actions**.
 
-![Dashboard](docs/images/dashboard.png)
+![Dashboard](docs/images/dashboards.png)
 
 ## Architecture
 
@@ -55,7 +55,7 @@ A Genie space answers questions such as *"Compare median prices of houses and un
 - Business rules (median not average, contract date, July–June financial year) live in descriptions and space instructions.
 - Evaluated with 5 benchmark questions against hand-written SQL: **4/5 on the first run, 5/5** after one instruction fix. The failure was a correct answer with extra rows, which showed that benchmark failures need human review.
 
-![Genie answering a question](docs/images/genie-question.png)
+![Genie answering a question](docs/images/genie.png)
 ![Genie benchmark 5/5](docs/images/genie-benchmark.png)
 
 ## dbt lineage
