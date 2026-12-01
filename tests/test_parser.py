@@ -60,3 +60,8 @@ def test_hectares_converted_to_sqm(records):
 def test_all_sales_pass_quality_checks(records):
     sales = parser.add_quality_flags(parser.build_sales(records))
     assert sales.where("NOT is_valid").count() == 0
+
+
+def test_strata_lot_number_is_parsed(records):
+    columns = parser.parse_sales(records).columns
+    assert "strata_lot_number" in columns
