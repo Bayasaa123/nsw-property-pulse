@@ -38,7 +38,7 @@ def parse_sales(records: DataFrame) -> DataFrame:
             field(12).alias("area_type"),
             F.to_date(field(13), "yyyyMMdd").alias("contract_date"),
             F.to_date(field(14), "yyyyMMdd").alias("settlement_date"),
-            field(15).cast("bigint").alias("purchase_price"),
+            field(15).cast("bigint").alias("price"),
             field(17).alias("nature_of_property"),
             field(18).alias("primary_purpose"),
             field(23).alias("dealing_number"),
