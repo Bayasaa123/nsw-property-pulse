@@ -28,6 +28,7 @@ flowchart LR
 | Silver | PySpark, Delta MERGE | Parse 5 record types, reconcile with file footer, data-quality flags, deduplicate, upsert |
 | Staging | dbt (views) | Rename, standardise, classify property type |
 | Marts | dbt (tables) | `fact_property_sale`, `dim_suburb`, `dim_date` with Australian financial year |
+| Snapshots | dbt snapshot | SCD Type 2 history of property attributes (`dim_property`) |
 | Serving | Databricks AI/BI, Genie | Dashboard and natural-language Q&A |
 
 ## Engineering decisions
@@ -46,6 +47,7 @@ flowchart LR
 - **Idempotency:** re-running any step on the same files changes nothing (verified with Delta `DESCRIBE HISTORY`).
 - **dbt tests:** grain (`unique`, `not_null` on `sale_key`), referential integrity (`relationships`), `accepted_values`.
 - **CI:** pytest runs the parser against a real weekly file on every pull request; `main` is protected and requires passing checks.
+- **SCD Type 2:** a dbt snapshot (check strategy) keeps every version of a property's attributes; a singular test ensures each property has exactly one current version.
 
 ## AI: Genie
 
@@ -80,8 +82,7 @@ docs/adr/         architecture decision records
 - AI answers are only as good as the metadata behind them, and they need to be measured.
 
 ## Next steps
-
-- Land values and RBA cash rate as extra sources; SCD Type 2 property history with dbt snapshots
+- Land values and RBA cash rate as extra sources
 - dbt source freshness and a dbt CI job on pull requests
 - Production deployment on AWS with S3 and Databricks Asset Bundles
 
