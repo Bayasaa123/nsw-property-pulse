@@ -1,0 +1,13 @@
+snapshots:
+  - name: snap_property
+    relation: ref('int_property_latest')
+    description: SCD Type 2 history of property attributes, one row per property per version.
+    config:
+      unique_key: property_id
+      strategy: check
+      check_cols: 
+        - address
+        - area_sqm
+        - property_type
+        - primary_purpose
+        - legal_description
