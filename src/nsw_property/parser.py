@@ -41,6 +41,7 @@ def parse_sales(records: DataFrame) -> DataFrame:
             field(15).cast("bigint").alias("purchase_price"),
             field(17).alias("nature_of_property"),
             field(18).alias("primary_purpose"),
+            field(19).alias("strata_lot_number"),
             field(23).alias("dealing_number"),
             "_source_file"
         )
