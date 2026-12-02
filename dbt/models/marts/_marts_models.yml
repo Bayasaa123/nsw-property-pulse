@@ -60,7 +60,7 @@ models:
         description: Date ownership transferred. Can be months or years after contract_date.
       - name: property_type
         description: >
-          house, unit (strata lot or unit number), vacant_land, or other(commercial,
+          house, unit (strata lot or unit number), vacant_land, or other (commercial,
           industrial, farm). Exclude 'other' when asked about home prices.
       - name: purchase_price
         description: Sale price in Australian dollars (AUD). Use median, not average, for typical prices.
