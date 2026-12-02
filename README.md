@@ -56,7 +56,7 @@ flowchart LR
 - **Unknown member:** sales with no address join to an `Unknown` suburb, so no fact row is lost.
 - **Multi-lot sales:** lots of one property sold together are flagged (`is_multi_lot_sale`) and excluded from price statistics.
 - **SCD Type 2:** a dbt snapshot (check strategy) keeps every version of a property's attributes; a singular test ensures each property has exactly one current version.
-- **CI:** pytest runs the parser against a real weekly file on every pull request; `main` is protected and requires passing checks.
+- **CI:** every pull request runs ruff and pytest (GitHub Actions) and a dbt Slim CI job (`dbt build --select state:modified+`, deferred to production, built in a temporary PR schema). Both are required checks on `main`.
 - **Scaling test:** loading all districts made a `relationships` test fail; the root cause was 2,200 strata lots misclassified as houses (ADR-005).
 
 ## AI: Genie
@@ -92,11 +92,12 @@ docs/adr/         architecture decision records
 - Small samples hide problems: scaling from 23 to 6,066 sales exposed misclassified strata lots that a single district never showed.
 - Keeping parsing in tested Python modules and modelling in dbt made each part easier to change; keeping raw data in bronze made silver rebuildable.
 - AI answers are only as good as the metadata behind them, and they need to be measured.
+- Time-based dependencies fail silently: a UTC vs Sydney time mix-up made dbt run before the Databricks job, with every check green but marts a week behind.
 
 ## Next steps
 
 - Land values and RBA cash rate as extra sources
-- dbt source freshness and a dbt CI job on pull requests
+- dbt source freshness as the first step of the production job
 - Production deployment on AWS with S3 and Databricks Asset Bundles
 
 ## Data source
