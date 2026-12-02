@@ -1,15 +1,26 @@
-Welcome to your new dbt project!
+# dbt project: nsw_property_pulse
 
-### Using the starter project
+Transforms the silver table produced by Databricks into a star schema for the
+dashboard and Genie.
 
-Try running the following commands:
-- dbt run
-- dbt test
+| Layer | Folder | Materialisation | Schema (dev / prod) |
+|---|---|---|---|
+| Staging | `models/staging` | view | `dbt_<user>_staging` / `analytics_staging` |
+| Intermediate | `models/intermediate` | view | `dbt_<user>_intermediate` / `analytics_intermediate` |
+| Snapshots | `snapshots` | SCD Type 2 | `dbt_<user>_snapshots` / `analytics_snapshots` |
+| Marts | `models/marts` | table | `dbt_<user>_marts` / `analytics_marts` |
 
+## Run
 
-### Resources:
-- Learn more about dbt [in the docs](https://docs.getdbt.com/docs/introduction)
-- Check out [Discourse](https://discourse.getdbt.com/) for commonly asked questions and answers
-- Join the [dbt community](https://getdbt.com/community) to learn from other analytics engineers
-- Find [dbt events](https://events.getdbt.com) near you
-- Check out [the blog](https://blog.getdbt.com/) for the latest news on dbt's development and best practices
+```bash
+dbt build        # models, snapshots and tests in dependency order
+```
+
+Production runs weekly as the dbt Cloud job `weekly-build` (see ADR-003).
+
+## Notes
+
+- Never drop or full-refresh `snap_property` in production: snapshot history
+  cannot be rebuilt (see ADR-005).
+- Column descriptions in the YAML files are pushed to Unity Catalog with
+  `persist_docs` and are read by Genie, so keep them accurate.
