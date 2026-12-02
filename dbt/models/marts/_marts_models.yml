@@ -77,7 +77,7 @@ models:
           from price statistics such as median price.
   - name: dim_property
     description: >
-      SCD Type 2 property dimension built from the snapshot_property snapshot.
+      SCD Type 2 property dimension built from the snap_property snapshot.
       One row per property per version. Use is_current = true for the latest attributes.
     columns:
       - name: property_version_key
