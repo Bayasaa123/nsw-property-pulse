@@ -158,3 +158,4 @@ def add_quality_flags(sales: DataFrame) -> DataFrame:
     return sales.withColumn("dq_issues", issues).withColumn(
         "is_valid", F.size("dq_issues") == 0
     )
+    
