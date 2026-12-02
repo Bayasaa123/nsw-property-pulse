@@ -1,15 +1,12 @@
-import sys
 from pathlib import Path
 
 import pytest
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
 from nsw_property import parser
 
+ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests" / "fixtures" / "001_SALES_DATA_NNME_23112026.DAT"
 
 
@@ -22,10 +19,7 @@ def spark():
 
 @pytest.fixture(scope="session")
 def records(spark):
-    raw = (
-        spark.read.text(str(FIXTURE))
-        .withColumn("_source_file", F.lit(FIXTURE.name))
-    )
+    raw = spark.read.text(str(FIXTURE)).withColumn("_source_file", F.lit(FIXTURE.name))
     return parser.split_records(raw)
 
 
