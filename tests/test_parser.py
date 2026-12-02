@@ -23,14 +23,6 @@ def records(spark):
     return parser.split_records(raw)
 
 
-def records(spark):
-    raw = (
-        spark.read.text(str(FIXTURE))
-        .withColumn("_source_file", F.lit(FIXTURE.name))
-    )
-    return parser.split_records(raw)
-
-
 def test_file_reconciles_with_footer(records):
     row = parser.reconcile(records).collect()[0]
     assert row.is_complete
