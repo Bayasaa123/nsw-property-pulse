@@ -8,7 +8,7 @@ from pyspark.sql import functions as F
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from nsw_property import parser  # noqa: E402
+from nsw_property import parser
 
 FIXTURE = ROOT / "tests" / "fixtures" / "001_SALES_DATA_NNME_23112026.DAT"
 
